@@ -16,6 +16,7 @@ public class PowerGiveCommand {
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         dispatcher.register(
             CommandManager.literal("pgive")
+                .requires(source -> source.hasPermissionLevel(2))
                 .then(CommandManager.argument("power", DoubleArgumentType.doubleArg(0.1))  // minimum power 0.1
                     .executes(context -> givePowerRod(context, DoubleArgumentType.getDouble(context, "power")))
                 )
@@ -23,6 +24,7 @@ public class PowerGiveCommand {
         );
         dispatcher.register(
             CommandManager.literal("powergive")
+                .requires(source -> source.hasPermissionLevel(2))
                 .then(CommandManager.argument("power", DoubleArgumentType.doubleArg(0.1))  // minimum power 0.1
                     .executes(context -> givePowerRod(context, DoubleArgumentType.getDouble(context, "power")))
                 )
