@@ -12,7 +12,7 @@ public class Gobobbergo implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Get ready to fish! Come on Bobber, go bobber go!");
+        LOGGER.info("Go go go bobber!");
         ModComponents.register();
 
         // Register commands

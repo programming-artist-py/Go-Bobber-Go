@@ -30,3 +30,6 @@ bin/
 
 # macOS
 .DS_Store
+
+# my setupscript
+*.ps1
