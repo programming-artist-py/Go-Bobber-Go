@@ -30,3 +30,4 @@ bin/
 
 # macOS
 .DS_Store
+*.ps1
