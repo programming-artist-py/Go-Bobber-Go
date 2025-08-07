@@ -28,39 +28,12 @@ public class FishingBobberEntityMixin {
         if (owner instanceof PlayerEntity player) {
             ItemStack stack = player.getMainHandStack();
 
-            if (stack.getItem() == Items.FISHING_ROD && stack.hasNbt() && stack.getNbt().contains("power")) {
-                double power = stack.getNbt().getDouble("power");
+            if (stack.getItem() == Items.FISHING_ROD && stack.hasNbt() && stack.getNbt().contains("Power")) {
+                double power = stack.getNbt().getDouble("Power");
                 Vec3d vel = self.getVelocity();
                 self.setVelocity(vel.multiply(power));
                 velocityModified = true;
             }
         }
-    }
-    // Intercept the internal check method invoked in tick
-    @Inject(
-        method = "removeIfInvalid",
-        at = @At("HEAD"),
-        cancellable = true
-    )
-    private void preventDistanceRemoval(PlayerEntity playerEntity, CallbackInfoReturnable<Boolean> cir) {
-        FishingBobberEntity self = (FishingBobberEntity)(Object)this;
-
-        if (playerEntity == null || !playerEntity.isAlive()) {
-            cir.setReturnValue(true); // Allow despawn entity if entity is nil
-            return;
-        }
-
-        double distanceSq = self.squaredDistanceTo(playerEntity);
-        if (distanceSq > 1024.0D) {
-            cir.setReturnValue(false); // prevent bobber being despawned after 32 blocks
-            return;
-        }
-
-        // If no condition is met, let the bobber despawn
-    }
-    
-    @Inject(method = "remove", at = @At("HEAD"))
-    private void onRemove(CallbackInfo ci) {
-        velocityModified = false; // forgot this in 1.0.5/6
     }
 }
